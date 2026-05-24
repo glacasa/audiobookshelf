@@ -56,6 +56,8 @@ WORKDIR /app
 
 # Copy compiled frontend and server from build stages
 COPY --from=build-client /client/dist /app/client/dist
+# Localization source files, read at runtime by the Sonos SMAPI strings table
+COPY --from=build-client /client/strings /app/client/strings
 COPY --from=build-server /server /app
 COPY --from=build-server ${NUSQLITE3_PATH} ${NUSQLITE3_PATH}
 
